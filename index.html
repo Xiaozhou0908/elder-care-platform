@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <title>安心陪护 · 独居老人智慧关护平台</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- 顶部导航栏 -->
+      <header class="app-header">
+        <div class="logo-area">
+          <div class="logo-circle">安</div>
+          <div class="logo-text">
+            <div class="logo-title">安心陪护</div>
+            <div class="logo-subtitle">独居老人智慧关护平台</div>
+          </div>
+        </div>
+        <button class="icon-button" id="goProfileBtn">个人中心</button>
+      </header>
+
+      <!-- 主内容区，承载不同“页面” -->
+      <main class="app-main">
+        <!-- 首页 -->
+        <section class="page" data-page="home">
+          <div class="hero">
+            <h1>让每一位独居老人<span>不再孤单</span></h1>
+            <p class="hero-desc">
+              通过智能匹配护工、实时位置追踪与中医关怀，为老人和家属提供全方位的陪护解决方案。
+            </p>
+            <div class="hero-tags">
+              <span class="tag">智能匹配</span>
+              <span class="tag">实时追踪</span>
+              <span class="tag">中医诊断</span>
+            </div>
+            <button class="primary-button" data-link="login">立即体验</button>
+          </div>
+
+          <div class="section-card">
+            <h2>核心功能亮点</h2>
+            <ul class="feature-list">
+              <li>
+                <h3>智能护工匹配</h3>
+                <p>基于距离、资质、时间等多维度，为老人推荐最合适的陪护人员。</p>
+              </li>
+              <li>
+                <h3>实时服务追踪</h3>
+                <p>通过地图与时间轴，家属可随时了解护工服务进度与位置。</p>
+              </li>
+              <li>
+                <h3>中医体质诊断</h3>
+                <p>支持舌苔、面色照片上传，结合症状分析体质，给出康复建议。</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="section-actions">
+            <button class="ghost-button" data-link="guide">了解功能导览</button>
+          </div>
+        </section>
+
+        <!-- 功能导览页（简化） -->
+        <section class="page" data-page="guide">
+          <h2 class="page-title">功能导览</h2>
+          <div class="section-card">
+            <ol class="guide-list">
+              <li>使用手机号快速登录/注册账号。</li>
+              <li>完善老人档案，录入健康与医疗信息。</li>
+              <li>智能匹配合适护工，并一键发起预约。</li>
+              <li>在服务追踪页查看护工位置与服务进度。</li>
+              <li>上传舌苔/面色照片，获取中医体质分析。</li>
+              <li>在健康知识中学习养生护理内容。</li>
+            </ol>
+          </div>
+          <div class="section-actions">
+            <button class="primary-button" data-link="login">去登录/注册</button>
+          </div>
+        </section>
+
+        <!-- 登录 / 注册页 -->
+        <section class="page" data-page="login">
+          <h2 class="page-title">登录 / 注册</h2>
+          <div class="tabs">
+            <button class="tab active" data-tab="pwd">账号登录</button>
+            <button class="tab" data-tab="sms">验证码登录</button>
+          </div>
+
+          <form class="form" id="loginPwdForm" data-tab-content="pwd">
+            <label class="form-item">
+              <span>手机号 / 账号</span>
+              <input type="text" placeholder="请输入手机号或账号" />
+            </label>
+            <label class="form-item">
+              <span>密码</span>
+              <input type="password" placeholder="请输入密码" />
+            </label>
+            <div class="form-extra">
+              <button type="button" class="link-button" data-link="forgot">忘记密码？</button>
+            </div>
+            <button type="submit" class="primary-button">登录</button>
+          </form>
+
+          <form class="form hidden" id="loginSmsForm" data-tab-content="sms">
+            <label class="form-item">
+              <span>手机号</span>
+              <input type="text" placeholder="请输入手机号" />
+            </label>
+            <label class="form-item form-inline">
+              <span>验证码</span>
+              <div class="inline-group">
+                <input type="text" placeholder="请输入验证码" />
+                <button type="button" class="outline-button small">获取验证码</button>
+              </div>
+            </label>
+            <button type="submit" class="primary-button">登录 / 注册</button>
+          </form>
+
+          <div class="form-footer">
+            <span>还没有账号？</span>
+            <button class="link-button" data-link="register">去注册</button>
+          </div>
+        </section>
+
+        <!-- 注册页 -->
+        <section class="page" data-page="register">
+          <h2 class="page-title">注册新用户</h2>
+          <form class="form">
+            <label class="form-item">
+              <span>手机号</span>
+              <input type="text" placeholder="请输入手机号" />
+            </label>
+            <label class="form-item">
+              <span>姓名</span>
+              <input type="text" placeholder="请输入您的姓名" />
+            </label>
+            <label class="form-item">
+              <span>设置密码</span>
+              <input type="password" placeholder="请设置登录密码" />
+            </label>
+            <label class="form-item">
+              <span>确认密码</span>
+              <input type="password" placeholder="请再次输入密码" />
+            </label>
+            <button type="submit" class="primary-button">完成注册并登录</button>
+          </form>
+        </section>
+
+        <!-- 找回密码页 -->
+        <section class="page" data-page="forgot">
+          <h2 class="page-title">找回密码</h2>
+          <form class="form">
+            <label class="form-item">
+              <span>注册手机号</span>
+              <input type="text" placeholder="请输入注册手机号" />
+            </label>
+            <label class="form-item form-inline">
+              <span>验证码</span>
+              <div class="inline-group">
+                <input type="text" placeholder="请输入验证码" />
+                <button type="button" class="outline-button small">获取验证码</button>
+              </div>
+            </label>
+            <label class="form-item">
+              <span>新密码</span>
+              <input type="password" placeholder="请输入新密码" />
+            </label>
+            <button type="submit" class="primary-button">重置密码</button>
+          </form>
+        </section>
+
+        <!-- 老人档案页 -->
+        <section class="page" data-page="elder-profile">
+          <h2 class="page-title">老人档案</h2>
+          <div class="section-card" id="elderProfileCard">
+            <!-- 内容由 JS 根据 mock 数据渲染 -->
+          </div>
+          <div class="section-card">
+            <div class="card-header">
+              <h3>医疗记录</h3>
+              <button class="link-button small">查看全部</button>
+            </div>
+            <ul class="timeline" id="medicalHistoryList"></ul>
+          </div>
+          <div class="section-actions column">
+            <button class="outline-button" id="editElderBtn">编辑 / 更新档案</button>
+            <button class="primary-button" data-link="care-matching">去匹配护工</button>
+            <button class="ghost-button" data-link="tcm">中医体质诊断</button>
+          </div>
+        </section>
+
+        <!-- 护工匹配页 -->
+        <section class="page" data-page="care-matching">
+          <h2 class="page-title">护工匹配</h2>
+          <div class="filters">
+            <button class="chip active">距离优先</button>
+            <button class="chip">时间匹配</button>
+            <button class="chip">资质优先</button>
+            <button class="chip">长期陪护</button>
+          </div>
+          <div class="section-card highlight" id="recommendedCaregiver">
+            <!-- 智能推荐护工卡片 -->
+          </div>
+          <div class="section-card">
+            <div class="card-header">
+              <h3>全部护工</h3>
+            </div>
+            <div class="list" id="caregiverList">
+              <!-- 护工列表 -->
+            </div>
+          </div>
+        </section>
+
+        <!-- 护工详情页 -->
+        <section class="page" data-page="care-detail">
+          <h2 class="page-title">护工详情</h2>
+          <div class="section-card" id="careDetailCard"></div>
+          <div class="section-actions column">
+            <button class="primary-button" data-link="order-confirm">预约此护工</button>
+            <button class="outline-button" id="mockChatBtn">模拟实时聊天 / 联系</button>
+          </div>
+        </section>
+
+        <!-- 预约确认页 -->
+        <section class="page" data-page="order-confirm">
+          <h2 class="page-title">预约确认</h2>
+          <div class="section-card" id="orderSummaryCard"></div>
+          <form class="form">
+            <label class="form-item">
+              <span>服务日期</span>
+              <input type="date" />
+            </label>
+            <label class="form-item">
+              <span>服务时间段</span>
+              <input type="time" /> 至 <input type="time" />
+            </label>
+            <label class="form-item">
+              <span>备注说明</span>
+              <textarea rows="3" placeholder="可补充老人特殊需求、注意事项等"></textarea>
+            </label>
+            <button type="button" class="primary-button" id="confirmOrderBtn">确认预约</button>
+          </form>
+        </section>
+
+        <!-- 服务追踪页 -->
+        <section class="page" data-page="service-tracking">
+          <h2 class="page-title">服务追踪</h2>
+          <div class="map-mock">
+            <div class="map-label">地图模拟区域（护工实时位置）</div>
+            <div class="map-dot elder">老人位置</div>
+            <div class="map-dot caregiver">护工位置</div>
+          </div>
+          <div class="section-card">
+            <h3>服务进度</h3>
+            <ul class="timeline" id="serviceTimeline"></ul>
+          </div>
+          <div class="section-card">
+            <div class="card-header">
+              <h3>护工打卡记录</h3>
+              <button class="link-button small" id="addMockRecordBtn">模拟新增打卡</button>
+            </div>
+            <ul class="record-list" id="clockRecordList"></ul>
+          </div>
+          <div class="section-actions column">
+            <button class="primary-button" data-link="review">前往评价</button>
+            <button class="ghost-button" data-link="care-detail">查看护工详情</button>
+          </div>
+        </section>
+
+        <!-- 评价提交页 -->
+        <section class="page" data-page="review">
+          <h2 class="page-title">服务评价</h2>
+          <div class="section-card">
+            <div class="rating">
+              <span>综合评分</span>
+              <div class="stars" id="ratingStars">
+                ★★★★★
+              </div>
+            </div>
+            <label class="form-item">
+              <span>评价内容</span>
+              <textarea rows="4" placeholder="可以从服务态度、专业程度、守时情况等方面进行评价"></textarea>
+            </label>
+            <button class="primary-button">提交评价</button>
+          </div>
+        </section>
+
+        <!-- 中医诊断页 -->
+        <section class="page" data-page="tcm">
+          <h2 class="page-title">中医体质诊断</h2>
+          <div class="section-card">
+            <label class="form-item">
+              <span>上传舌苔 / 面色照片（模拟）</span>
+              <button class="outline-button full-width" id="mockUploadBtn">选择照片（模拟）</button>
+            </label>
+            <label class="form-item">
+              <span>症状描述</span>
+              <textarea rows="3" placeholder="例如：怕冷、手脚冰凉、容易乏力、睡眠浅等"></textarea>
+            </label>
+            <button class="primary-button" id="analyzeTcmBtn">模拟体质分析</button>
+          </div>
+          <div class="section-card" id="tcmResultCard" style="display:none;"></div>
+          <div class="section-actions">
+            <button class="ghost-button" data-link="knowledge">查看健康知识</button>
+          </div>
+        </section>
+
+        <!-- 健康知识页 -->
+        <section class="page" data-page="knowledge">
+          <h2 class="page-title">健康知识</h2>
+          <div class="filters">
+            <button class="chip active" data-knowledge-filter="all">全部</button>
+            <button class="chip" data-knowledge-filter="surgery">术后护理</button>
+            <button class="chip" data-knowledge-filter="chronic">慢性病管理</button>
+            <button class="chip" data-knowledge-filter="tcm">中医养生</button>
+          </div>
+          <div class="list" id="knowledgeList"></div>
+        </section>
+
+        <!-- 个人中心页 -->
+        <section class="page" data-page="profile">
+          <h2 class="page-title">个人中心</h2>
+          <div class="section-card" id="userProfileCard"></div>
+          <div class="section-card">
+            <h3>我的预约记录</h3>
+            <ul class="timeline" id="orderHistoryList"></ul>
+          </div>
+          <div class="section-card">
+            <h3>我的收藏</h3>
+            <ul class="record-list" id="favoriteList"></ul>
+          </div>
+          <div class="section-card">
+            <h3>设置</h3>
+            <ul class="setting-list">
+              <li>通知设置</li>
+              <li>隐私与安全</li>
+              <li>帮助中心</li>
+            </ul>
+          </div>
+          <div class="section-actions column">
+            <button class="outline-button" data-link="home">返回首页</button>
+            <button class="ghost-button" data-link="elder-profile">查看老人档案</button>
+            <button class="ghost-button" data-link="service-tracking">查看服务进度</button>
+          </div>
+        </section>
+      </main>
+
+      <!-- 底部简易导航 -->
+      <nav class="bottom-nav">
+        <button class="bottom-nav-item active" data-link="home">首页</button>
+        <button class="bottom-nav-item" data-link="elder-profile">老人档案</button>
+        <button class="bottom-nav-item" data-link="care-matching">护工</button>
+        <button class="bottom-nav-item" data-link="tcm">中医诊断</button>
+        <button class="bottom-nav-item" data-link="profile">我的</button>
+      </nav>
+    </div>
+
+    <script src="mock-api.js"></script>
+    <script src="app.js"></script>
+  </body>
+  </html>
+
+
